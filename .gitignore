@@ -1,0 +1,7 @@
+.venv
+uv.lock
+.env
+.python-version
+agents_history.db
+info.txt
+pyproject.toml
