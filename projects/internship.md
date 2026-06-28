@@ -152,5 +152,22 @@ OR another LLM call with_structured_output
     }
   ]
 }
-
 ```
+
+🏗️ The AWS Deployment Architecture
+API Gateway & Load Balancing: * AWS API Gateway -> Application Load Balancer (ALB). Frontend (React/Angular) ki saari requests API Gateway par aayengi. Yeh rate-limiting aur security handle karega, aur ALB traffic ko distribute karega.
+
+Compute Layer (The Core):
+
+Amazon EKS (Elastic Kubernetes Service) + Docker + Amazon ECR. FastAPI microservice aur Celery background workers ko Docker containers mein pack karke ECR (Elastic Container Registry) mein push kiya jayega. EKS in containers ko run karega aur load badhne par horizontal scaling (HPA) handle karega.
+
+Message Broker (Asynchronous Queue):
+
+Amazon SQS (Simple Queue Service). OCR aur LLM API calls mein time lagta hai. FastAPI incoming file ko direct SQS queue mein daal degi aur frontend ko 202 Accepted return kar degi. Background workers SQS se message utha kar process karenge.
+
+Database Layer (Polyglot Persistence):
+
+Amazon RDS (PostgreSQL): Structured data (Users, PO metadata, final discrepancies, status flags) ke liye. Financial data mein ACID compliance zaroori hai.
+
+MongoDB (Atlas / EC2): Raw OCR text aur LLM ke unpredictable JSON schemas ko store karne ke liye. Document flexibility yahan best kaam aati hai, especially jab DBA-level optimizations (jaise compound indexing on vendor_id and timestamp) apply kiye jayein taaki query performance fast rahe.
+
