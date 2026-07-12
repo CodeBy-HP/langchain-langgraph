@@ -34,7 +34,7 @@ class InvoiceSchema(BaseModel):
 
 ```
 
-## Extraction Layer
+## Structuring Layer
 
 Used Langchain with_structured_output function with GPT-4o LLM
 
